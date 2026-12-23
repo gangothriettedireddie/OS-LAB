@@ -1,0 +1,188 @@
+Basic system commands:
+
+gangothri@gangothrireddie:~$ whoami
+gangothri
+
+gangothri@gangothrireddie:~$ pwd
+/home/gangothri
+
+gangothri@gangothrireddie:~$ bash --version
+GNU bash, version 5.2.21(1)-release
+
+gangothri@gangothrireddie:~$ python3 --version
+Python 3.12.3
+
+File and directory navigation:
+
+gangothri@gangothrireddie:~$ mkdir -p ~/os-lab/s1
+
+gangothri@gangothrireddie:~$ cd ~/os-lab/s1
+
+gangothri@gangothrireddie:~/os-lab/s1$ pwd
+/home/gangothri/os-lab/s1
+
+gangothri@gangothrireddie:~/os-lab/s1$ mkdir notes backup
+
+gangothri@gangothrireddie:~/os-lab/s1$ cd notes
+
+gangothri@gangothrireddie:~/os-lab/s1/notes$ pwd
+/home/gangothri/os-lab/s1/notes
+
+gangothri@gangothrireddie:~/os-lab/s1/notes$ cd ..
+
+gangothri@gangothrireddie:~/os-lab/s1$ ls
+backup  notes
+
+gangothri@gangothrireddie:~/os-lab/s1$ cd /
+
+gangothri@gangothrireddie:/$ pwd
+/
+
+gangothri@gangothrireddie:/$ cd ~/os-lab/s1
+
+
+Create, copy, move and delete files:
+
+gangothri@gangothrireddie:~/os-lab/s1$ touch notes/a.txt
+
+gangothri@gangothrireddie:~/os-lab/s1$ printf "Linux\nShell\nOS\n" > notes/a.txt
+
+gangothri@gangothrireddie:~/os-lab/s1$ cp notes/a.txt backup/a.txt
+
+gangothri@gangothrireddie:~/os-lab/s1$ mv notes/a.txt notes/report.txt
+
+gangothri@gangothrireddie:~/os-lab/s1$ ls -l notes backup
+notes:
+total 4
+-rw-r--r-- 1 gangothri gangothri 15 Dec 23 18:47 report.txt
+
+backup:
+total 4
+-rw-r--r-- 1 gangothri gangothri 15 Dec 23 18:47 a.txt
+
+gangothri@gangothrireddie:~/os-lab/s1$ cat notes/report.txt
+Linux
+Shell
+OS
+
+gangothri@gangothrireddie:~/os-lab/s1$ mkdir empty
+
+gangothri@gangothrireddie:~/os-lab/s1$ rmdir empty
+
+gangothri@gangothrireddie:~/os-lab/s1$ rm -i backup/a.txt
+rm: remove regular file 'backup/a.txt'? y
+
+
+Explore command help:
+
+gangothri@gangothrireddie:~/os-lab/s1$ man ls
+
+LS(1)                 User Commands                 LS(1)
+
+NAME
+       ls - list directory contents
+
+SYNOPSIS
+       ls [OPTION]... [FILE]...
+
+DESCRIPTION
+       List information about the FILEs.
+
+
+Read file contents:
+
+gangothri@gangothrireddie:~/os-lab/s1$ cat notes/report.txt
+Linux
+Shell
+OS
+
+gangothri@gangothrireddie:~/os-lab/s1$ more notes/report.txt
+Linux
+Shell
+OS
+
+gangothri@gangothrireddie:~/os-lab/s1$ head -n 2 notes/report.txt
+Linux
+Shell
+
+gangothri@gangothrireddie:~/os-lab/s1$ tail -n 1 notes/report.txt
+OS
+
+
+Everyday Linux commands:
+
+gangothri@gangothrireddie:~/os-lab/s1$ date
+Wed Dec 23 18:47:00 IST 2026
+
+gangothri@gangothrireddie:~/os-lab/s1$ cal
+   December 2026
+Su Mo Tu We Th Fr Sa
+       1  2  3  4  5
+ 6  7  8  9 10 11 12
+13 14 15 16 17 18 19
+20 21 22 23 24 25 26
+27 28 29 30 31
+
+gangothri@gangothrireddie:~/os-lab/s1$ who
+gangothri pts/0 2026-12-23 18:47
+
+gangothri@gangothrireddie:~/os-lab/s1$ whoami
+gangothri
+
+gangothri@gangothrireddie:~/os-lab/s1$ echo "Hello OS"
+Hello OS
+
+gangothri@gangothrireddie:~/os-lab/s1$ clear
+
+History, word count, sorting and searching:
+
+
+gangothri@gangothrireddie:~/os-lab/s1$ history
+    1  whoami
+    2  pwd
+    3  bash --version
+    4  python3 --version
+    5  mkdir -p ~/os-lab/s1
+    6  cd ~/os-lab/s1
+
+gangothri@gangothrireddie:~/os-lab/s1$ wc -l notes/report.txt
+3 notes/report.txt
+
+gangothri@gangothrireddie:~/os-lab/s1$ sort notes/report.txt
+Linux
+OS
+Shell
+
+gangothri@gangothrireddie:~/os-lab/s1$ grep -n Shell notes/report.txt
+2:Shell
+
+gangothri@gangothrireddie:~/os-lab/s1$ find . -name "*.txt"
+./notes/report.txt
+
+Redirection and pipes:
+
+gangothri@gangothrireddie:~/os-lab/s1$ cd ~/os-lab/s1
+
+gangothri@gangothrireddie:~/os-lab/s1$ date > log.txt
+
+gangothri@gangothrireddie:~/os-lab/s1$ echo "Session 1 Completed" >> log.txt
+
+gangothri@gangothrireddie:~/os-lab/s1$ cat log.txt
+Wed Dec 23 18:47:00 IST 2026
+Session 1 Completed
+
+gangothri@gangothrireddie:~/os-lab/s1$ wc -l < log.txt
+2
+
+gangothri@gangothrireddie:~/os-lab/s1$ grep -n Shell notes/report.txt | wc -l
+1
+
+gangothri@gangothrireddie:~/os-lab/s1$ ls missing-file.txt 2> error.txt
+
+gangothri@gangothrireddie:~/os-lab/s1$ cat error.txt
+ls: cannot access 'missing-file.txt': No such file or directory
+
+
+
+
+
